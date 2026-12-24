@@ -15,7 +15,7 @@ from pathlib import Path
 
 NUMBER = re.compile(r"(?<![\d.,])\d{1,3}(?:[ .,\u00a0]\d{3})+[.,]\d\d(?!\d)|(?<![\d.,])\d+[.,]\d\d(?![\d])")
 DATE = re.compile(r"\b(20\d\d)-?([01]\d)-?([0-3]\d)\b")
-VAT_WORD = re.compile(r"\b(moms|vat|mva)\b", re.I)
+VAT_WORD = re.compile(r"\b(moms|momsbelopp|mervärdess?katt|vat|mva|tax)\b", re.I)
 VAT_RATES = (0.25, 0.12, 0.06)
 PHOTOS = (".jpg", ".jpeg", ".png", ".heic")
 DAYS_BEFORE, DAYS_AFTER = 60, 10  # an invoice is dated before the payment, a receipt around it
@@ -120,9 +120,21 @@ def find_document(when, bank_text, amount, documents):
 
 
 def find_vat(document, total):
-    """VAT stated in the document, if exactly one amount fits the total and a Swedish rate."""
+    """(VAT, rounding) stated in the document, or None unless exactly one VAT amount fits.
+
+    It fits if it stands at a word for VAT, is a Swedish rate of another amount in the document (the
+    net), and the two add up to the total. Rounding is what is missing up to the total, below 1 kr.
+    """
     lines = document.text.splitlines()
     near = {x for i, l in enumerate(lines) if VAT_WORD.search(l) for x in _amounts(" \n ".join(lines[i:i + 2]))}
-    hits = {x for x in near if (total - x) in document.amounts
-            and any(abs(x - (total - x) * r) <= 100 for r in VAT_RATES)}
-    return hits.pop() if len(hits) == 1 else None
+    hits = {}
+    for vat in near:
+        for net in (n for n in document.amounts if 0 < vat < n):
+            rounding = total - net - vat
+            # Exact to an öre or two when there is rounding, so that nothing fits by chance
+            if abs(rounding) < 100 and any(abs(vat - net * r) <= (2 if rounding else 100) for r in VAT_RATES):
+                hits.setdefault(vat, set()).add(rounding)
+    if len(hits) != 1:
+        return None
+    (vat, roundings), = hits.items()
+    return vat, min(roundings, key=abs)

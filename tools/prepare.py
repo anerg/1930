@@ -79,10 +79,10 @@ def unusual(entry, amount, before, history):
     return not any(abs(x - amount) <= abs(amount) * 0.1 for x in earlier)
 
 
-def rows_with_vat(entry, amount, total, vat):
-    """Rows when the VAT to deduct is known. `total` is the bill, `amount` what was paid."""
+def rows_with_vat(entry, amount, total, vat, rounding=0):
+    """Rows when the VAT to deduct is known. `total` is the bill, with its rounding, and `amount` what was paid."""
     cost = next(a for a in entry["debit"] if a != INPUT_VAT)
-    rows = {cost: total - vat, INPUT_VAT: vat, ROUNDING: abs(amount) - total, BANK_ACCOUNT: amount}
+    rows = {cost: total - rounding - vat, INPUT_VAT: vat, ROUNDING: abs(amount) - total + rounding, BANK_ACCOUNT: amount}
     return {a: x for a, x in rows.items() if x}
 
 
@@ -152,8 +152,9 @@ def fill(c, entries, history, documents, answer, placeholders):
             raise SystemExit(f"Answer for {c['id']}: {rule} has no VAT row, leave vat empty")
         rows, basis = rows_with_vat(entry, amount, abs(amount), ore(answer["vat"])), "your answer"
     elif has_vat and doc_vat and amount < 0:
-        half = entry["vat"] == "car_half"
-        rows = rows_with_vat(entry, amount, total, round(doc_vat / 2) if half else doc_vat)
+        vat, rounding = doc_vat
+        half = entry["vat"] == "car_half"  # the other half of the VAT, and the rounding, stay in the cost
+        rows = rows_with_vat(entry, amount, total, round(vat / 2) if half else vat, 0 if half else rounding)
         basis = "document"
     elif prev:
         rows, basis = Counter(), f"same as {prev.id}"

@@ -301,7 +301,7 @@ Questions are added to `private/ingest/answers-<period>.toml`. What is already t
 | `box` | Purchases from abroad: `"20"`, `"21"` or `"22"` in the VAT return |
 | `rows` | Full control: `{ "5400" = "80.00", "2641" = "20.00", "1930" = "-100.00" }`, debit positive |
 
-Important: the VAT in the receipt decides, not a percentage. VAT charged by mistake by a foreign seller is not deductible.
+Important: the VAT in the receipt decides, not a percentage. It is read from the invoice together with any rounding, which goes on 3740. A percentage is only used, and marked `check`, when no VAT can be read. VAT charged by mistake by a foreign seller is not deductible.
 
 ### 7. Missing receipts (`receipts`, human)
 
