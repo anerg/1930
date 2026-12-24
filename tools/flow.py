@@ -329,9 +329,13 @@ def answer_check(q):
     still = [f"{i['id']}: {'; '.join(i['why'])}" + (f" (document: {i['document']})" if i["document"] else "")
              for i in items if i["status"] == "OPEN"]
     if still:
-        return Result(False, still, f"Agent: ask what each one was, and write the answers in {pretty(q.answers)}. "
-                                    "Rules are in rules.toml; one with none that fits needs a new rule or rule = \"skip\".\n"
-                                    "You: say what they were. VAT comes from the receipt.")
+        return Result(False, still, f"""Agent: write in {pretty(q.answers)}, one thing at a time:
+  1. What was it? Ask, and write rule and what else is needed. VAT comes from the receipt.
+     The rules are in rules.toml. If none fits, it needs a new one, or rule = "skip".
+  2. Run again. Show the person the booking it gives, with accounts and amounts, and change it until they agree.
+  3. Ask if it is a one-off or the rule from now on, and write next_time = "once" or "rule".
+     For a rule: show them what you want to add to {pretty(settings.path('bank.toml'))}, add it, and run again.
+You: say what it was, if the booking is right, and if it is to be booked like that from now on.""")
     return Result(True, ["no open questions"])
 
 

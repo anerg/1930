@@ -191,8 +191,14 @@ sequenceDiagram
     loop 6 Until nothing is open
         C-->>A: Open questions
         A->>H: What was this? What does the receipt say?
-        H-->>A: Answers
-        A->>C: answers-2026-Q4.toml, run again
+        H-->>A: Answer
+        A->>C: Write it down, run again
+        C-->>A: How it would be booked
+        A->>H: Is this right? One-off or permanent rule?
+        H-->>A: Agreed, or changed
+        opt Permanent rule
+            A->>C: Add it to bank.toml, run again
+        end
     end
 
     C-->>A: 7 Costs without a receipt
@@ -295,11 +301,14 @@ Questions are added to `private/ingest/answers-<period>.toml`. What is already t
 | Field | Use |
 |---|---|
 | `rule` | An id from `rules.toml`, or `"skip"` |
+| `next_time` | `"once"` for a one-off, `"rule"` when it is to be booked like this from now on |
 | `vat` | The VAT to deduct, from the receipt. `"0.00"` means none |
 | `description` | The text on the voucher |
 | `party` | `{ people = 2, vat12 = "60.00", vat25 = "25.00", tip = "0.00" }` |
 | `box` | Purchases from abroad: `"20"`, `"21"` or `"22"` in the VAT return |
 | `rows` | Full control: `{ "5400" = "80.00", "2641" = "20.00", "1930" = "-100.00" }`, debit positive |
+
+A question has three parts, and the step stays open until all are done: what it was, if the booking is right, and if it is a one-off or a permanent rule. With `"rule"`, the rule has to be in `bank.toml` before the step is done.
 
 Important: the VAT in the receipt decides, not a percentage. It is read from the invoice together with any rounding, which goes on 3740. A percentage is only used, and marked `check`, when no VAT can be read. VAT charged by mistake by a foreign seller is not deductible.
 

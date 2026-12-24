@@ -197,7 +197,23 @@ def fill(c, entries, history, documents, answer, placeholders):
         why.append("the document shows VAT, this rule has none")
     if rule == c["rule"] and c["classification"] == "likely" and not answer.get("rule"):
         why.append(c["note"] or "uncertain rule")
+    # An answer to "what was this?" counts when the person has seen the booking and said if it is a habit
+    if answer.get("rule") and rule != c["rule"] and (left := not_agreed(answer, item["rows"])):
+        return item | {"status": "OPEN", "why": [left]}
     return item | {"status": "check" if why else "ready"}
+
+
+def not_agreed(answer, rows):
+    """What is left before an answer counts, or None. A permanent rule has to be in bank.toml, and then it is what
+    match_bank.py suggests, so this is not asked."""
+    booking = "  ".join(f"{a} {x}" for a, x in rows.items())
+    if answer.get("next_time") == "once":
+        return None
+    if answer.get("next_time") == "rule":
+        return f"the rule for next time is not in bank.toml yet, or gives something else than {answer['rule']}"
+    if answer.get("next_time"):
+        raise SystemExit(f"Answer for {answer['id']}: next_time is \"once\" or \"rule\"")
+    return f"would be booked as {booking}. Is that right, and is it a one-off or the rule from now on?"
 
 
 def read_answers(path, ids):
@@ -220,13 +236,14 @@ def add_questions(path, items, answers):
         if f.tell() == 0:
             f.write("# Your answers. Leave a field empty to keep what the review shows.\n"
                     "# rule: an id from rules.toml, or \"skip\". vat: the VAT to deduct, from the receipt.\n"
+                    "# next_time: \"once\" for a one-off, \"rule\" when it is to be booked like this from now on\n"
                     "# Staff party (rule staff_party): party = { people = 2, vat12 = \"60.00\", vat25 = \"25.00\", tip = \"0.00\" }\n"
                     "# Purchase from abroad: box = \"21\", see reverse_charge in rules.toml\n"
                     "# For full control: rows = { \"5400\" = \"80.00\", \"2641\" = \"20.00\", \"1930\" = \"-100.00\" }\n")
         for i in new:
             f.write(f"\n# {i['status']}: {'; '.join(i['why'])}\n"
                     + (f"# document: {i['document']}: {i['document_text']}\n" if i["document"] else "")
-                    + f"[[answer]]\nid = {q(i['id'])}\nrule = \"\"\nvat = \"\"\ndescription = \"\"\n")
+                    + f"[[answer]]\nid = {q(i['id'])}\nrule = \"\"\nnext_time = \"\"\nvat = \"\"\ndescription = \"\"\n")
     return len(new)
 
 

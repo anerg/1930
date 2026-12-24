@@ -11,6 +11,16 @@ description: Do the company's bookkeeping for a quarter, step by step with the u
 2. Do what it says under NEXT. "Agent" is you, "You" is the user. Tell the user in plain words what is needed.
 3. When the user has done their part, run it again. It looks for the result in the files. If the step is still open, show what is missing.
 
+## Step 6, the open questions
+
+For each question, in this order. Several can be asked at once, but no part may be left out:
+
+1. **What was it?** Suggest an answer if the document or an earlier quarter shows it, and say what the suggestion is based on.
+2. **How it is booked.** Write the answer, run again, and show the accounts and amounts that the program gives, not your own. Let the user agree or change it.
+3. **One-off or permanent rule?** Always ask. Recommend a rule only when the bank text can mean one thing and it will come back: not for payment providers such as Klarna, Billie or Riverty, where the text hides the seller. For a rule, show the text you want to add to `bank.toml` before adding it, set `certain = false` if it should still be looked at each time, and commit it in the private folder.
+
+Write `next_time` only after the user has agreed to the booking.
+
 ## Rules
 
 - Only the user can confirm, approve or answer. Use `confirm`, and the approval command, only after they have said yes to exactly what was shown. Write the note in their words.
