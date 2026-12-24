@@ -1,4 +1,6 @@
-# Bookkeeping by the quarter
+# 1930
+
+*Pair bookkeeping with an agent. Named after the account that has to agree with the bank.*
 
 Does the quarterly bookkeeping for a small Swedish company that uses SEB and Spiris: collects the invoices, works out the vouchers, and writes a file to import into Spiris. It then checks that the books agree with the bank and the tax account.
 

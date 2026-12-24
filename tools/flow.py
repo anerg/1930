@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Take a quarter from invoices to VAT return, one step at a time.
+"""1930: take a quarter from invoices to VAT return, one step at a time.
 
     python tools/flow.py 2026-Q4            show where we are and what is next
     python tools/flow.py 2026-Q4 run        run the scripted steps until a person is needed

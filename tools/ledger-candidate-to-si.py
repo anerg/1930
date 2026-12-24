@@ -77,7 +77,7 @@ def main():
 
     company, books, sie, year = settings.load()["company"], rules["books"], rules["sie"], years.pop()
     values = {
-        "FLAGGA": sie["flagga"], "PROGRAM": '"bookkeeping" 1.0', "FORMAT": sie["format_code"],
+        "FLAGGA": sie["flagga"], "PROGRAM": '"1930" 1.0', "FORMAT": sie["format_code"],
         "GEN": f"{date.today():%Y%m%d}", "SIETYP": sie["sietyp"], "ORGNR": company["org_number"],
         "FNAMN": quote(company["name"]), "RAR": f"0 {year}0101 {year}1231",
         "KPTYP": books["chart"], "VALUTA": books["currency"],
