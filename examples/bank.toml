@@ -1,0 +1,278 @@
+# Example. Copy it to your private folder and fill in the texts on your own statements.
+# Maps bank statement texts to entries in rules.toml. First match wins.
+#
+#   text         regex (case-insensitive) on the bank text. {bankgiro} is ours, from settings.toml
+#   entry        id of an [[entry]] in rules.toml
+#   direction    "in" or "out"
+#   amount_from  only match if the amount equals one in the ledger (SIE file):
+#                agi, vat_return, preliminary_tax_charge, year_end_receivable
+#   certain      false = plausible, but a person should confirm it
+#   description  voucher text, when the entry's own is too general
+#   note         why it is uncertain
+#   box          purchases from abroad: box in the VAT return (see reverse_charge in rules.toml)
+#
+# Anything not listed goes to review. That is on purpose for payment providers
+# (Klarna, Billie, Riverty, Resurs, Two), where the text hides the real seller.
+
+# ---------- Money in ----------
+[[bank]]
+text = "^BG {bankgiro}"
+entry = "customer_payment_prior_year"
+direction = "in"
+amount_from = "year_end_receivable"
+certain = true
+
+[[bank]]
+text = "^BG {bankgiro}"
+entry = "customer_payment"
+direction = "in"
+certain = false
+note = "Our own bankgiro: usually a customer payment, but refunds arrive here too. Check invoice number"
+
+[[bank]]
+text = "^(INTERN ÖVF|EXEMPEL AB|\\d{11}$)"
+entry = "savings_transfer"
+direction = "in"
+certain = false
+note = "Check that it came from the savings account"
+
+# ---------- Skatteverket: only the amount tells the payments apart ----------
+[[bank]]
+text = "^SKATTEVERKET"
+entry = "payroll_tax_payment"
+direction = "out"
+amount_from = "agi"
+certain = true
+
+[[bank]]
+text = "^SKATTEVERKET"
+entry = "vat_payment"
+direction = "out"
+amount_from = "vat_return"
+certain = true
+
+[[bank]]
+text = "^SKATTEVERKET"
+entry = "preliminary_tax_payment"
+direction = "out"
+amount_from = "preliminary_tax_charge"
+certain = true
+
+# ---------- Salary and dividend ----------
+[[bank]]
+text = "^LÖN"
+entry = "salary"
+direction = "out"
+certain = true
+
+[[bank]]
+text = "^ANNA ANDERSSON"
+entry = "salary"
+direction = "out"
+certain = false
+note = "Transfer to the owner, usually salary"
+
+[[bank]]
+text = "^UTDELNING"
+entry = "dividend_payment"
+direction = "out"
+certain = true
+
+# ---------- Car ----------
+[[bank]]
+text = "^DNB (BANK|FINANS)"
+entry = "car_lease_payment"
+direction = "out"
+certain = true
+
+[[bank]]
+text = "^TESLA"
+entry = "car_lease_initial"
+direction = "out"
+certain = false
+note = "Can be the initial lease fee"
+
+[[bank]]
+text = "DÄCK|^BILVÅRD"
+entry = "car_care"
+direction = "out"
+certain = true
+
+[[bank]]
+text = "^CIRCLE K"
+entry = "car_care"
+direction = "out"
+certain = false
+note = "Fuel station: check what was bought"
+
+[[bank]]
+text = "^TRYGG-HANSA"
+entry = "car_tax_insurance"
+direction = "out"
+certain = true
+
+[[bank]]
+text = "^FORDONSSKATT"
+entry = "car_tax_insurance"
+direction = "out"
+certain = true
+description = "Fordonskatt {car}"
+
+# ---------- Software ----------
+[[bank]]
+text = "^(GUNZENHAUSEN|HETZNER)"
+entry = "software_foreign"
+direction = "out"
+certain = true
+description = "Hetzner cloud"
+box = "21"
+
+[[bank]]
+text = "^LINKEDIN"
+entry = "advertising_foreign"
+direction = "out"
+certain = false
+description = "Annonsering LinkedIn"
+note = "See the invoice: Sponsored Updates is advertising. Premium is software_foreign, on 5420"
+box = "21"
+
+[[bank]]
+text = "^SAN FRANCISC"
+entry = "software_foreign"
+direction = "out"
+certain = false
+description = "OpenAI subscription"
+note = "Usually OpenAI, but Anthropic shows the same city"
+box = "22"
+
+[[bank]]
+text = "^DUBLIN"
+entry = "software_foreign"
+direction = "out"
+certain = false
+description = "Anthropic subscription"
+note = "Usually Anthropic, but other companies are in Dublin too"
+box = "21"
+
+[[bank]]
+text = "^NEW YORK"
+entry = "software_foreign"
+direction = "out"
+certain = false
+description = "Cursor subscription"
+note = "Cursor or TimescaleDB"
+box = "22"
+
+[[bank]]
+text = "^MICROSOFT"
+entry = "software_with_vat"
+direction = "out"
+certain = true
+description = "Microsoft 365 subscription"
+
+[[bank]]
+text = "^VISMA"
+entry = "software_with_vat"
+direction = "out"
+certain = true
+description = "Visma lön direkt"
+
+[[bank]]
+text = "^LOOPIA"
+entry = "software_with_vat"
+direction = "out"
+certain = true
+description = "DNS loopia"
+
+# ---------- Other costs ----------
+[[bank]]
+text = "^3 \\(HI3G"
+entry = "phone"
+direction = "out"
+certain = true
+
+[[bank]]
+text = "^(DUSTIN|ELGIGANTEN|NETONNET|KJELL|KONTORAB|W 123INK)"
+entry = "equipment"
+direction = "out"
+certain = false
+note = "Electronics or office shop: check the receipt"
+
+[[bank]]
+text = "^DATORSERVICE"
+entry = "computer_service"
+direction = "out"
+certain = true
+
+[[bank]]
+text = "^OPTIKER"
+entry = "screen_glasses"
+direction = "out"
+certain = true
+
+[[bank]]
+text = "^FRISKIS"
+entry = "wellness"
+direction = "out"
+certain = true
+
+[[bank]]
+text = "^LÄNSFÖRSÄKRINGAR"
+entry = "business_insurance"
+direction = "out"
+certain = true
+
+[[bank]]
+text = "^AVANZA"
+entry = "pension"
+direction = "out"
+certain = false
+note = "Check the special payroll tax row"
+
+[[bank]]
+text = "^(BANKTJÄNSTER|\\d{12}$)"
+entry = "bank_fee"
+direction = "out"
+certain = false
+note = "Yearly SEB fee, normally in early February"
+
+# ---------- The tax account ----------
+# Texts in the export from Skatteverket (tools/offbank.py). Deposits are not listed: they are
+# booked from the bank statement. Anything else goes to review.
+[[tax]]
+text = "^Debiterad preliminärskatt"
+entry = "preliminary_tax_charge"
+certain = true
+
+[[tax]]
+text = "^Moms "
+entry = "vat_charge"
+certain = true
+
+[[tax]]
+text = "^Intäktsränta"
+entry = "tax_account_interest"
+certain = true
+
+[[tax]]
+text = "^Korrigerad intäktsränta"
+entry = "tax_account_interest"
+certain = true
+description = "Korrigerad intäktssränta"
+
+[[tax]]
+text = "^(Arbetsgivaravgift|Avdragen skatt) "
+entry = "agi"
+certain = true
+
+[[tax]]
+text = "^Förs(\\.|enings)avgift"
+entry = "tax_late_fee"
+certain = true
+
+# These two make one voucher, on the day of the decision
+[[tax]]
+text = "^(Slutlig skatt|Tillgodoförd debiterad preliminärskatt)$"
+entry = "final_tax"
+certain = false
+note = "Always shown for review"

@@ -1,0 +1,211 @@
+# Example. The accounts in use and what each is for. Names as in Spiris; no balances.
+# Table key = account number.
+
+[1510]
+name = "Kundfordringar"
+used_for = "Customer invoices unpaid at year-end only"
+
+[1630]
+name = "Avräkning för skatter och avgifter (skattekonto)"
+used_for = "Tax account (skattekonto) at Skatteverket"
+
+[1680]
+name = "Andra kortfristiga fordringar"
+used_for = "Private cost paid by the company, to be repaid by the owner"
+
+[1720]
+name = "Förutbetalda leasingavgifter"
+used_for = "Prepaid car lease fee, released monthly"
+
+[1930]
+name = "Företagskonto"
+used_for = "Main bank account"
+
+[1940]
+name = "Övriga bankkonton"
+used_for = "Savings account"
+
+[2081]
+name = "Aktiekapital"
+used_for = "Share capital"
+
+[2091]
+name = "Balanserad vinst eller förlust"
+used_for = "Retained earnings"
+
+[2098]
+name = "Vinst eller förlust från föregående år"
+used_for = "Prior-year result, pass-through"
+
+[2099]
+name = "Årets resultat"
+used_for = "Result for the year"
+
+[2123]
+name = ""
+used_for = "Tax allocation reserve 2023"
+
+[2124]
+name = "Periodiseringsfond 2024"
+used_for = "Tax allocation reserve 2024"
+
+[2510]
+name = "Skatteskulder"
+used_for = "Income tax: preliminary and final"
+
+[2514]
+name = "Beräknad särskild löneskatt på pensionskostnader"
+used_for = "Special payroll tax on pensions"
+
+[2611]
+name = "Utgående moms på försäljning inom Sverige, 25%"
+used_for = "Output VAT 25%"
+
+[2614]
+name = "Utgående moms, omvänd betalningsskyldighet, 25 %"
+used_for = "Output VAT we calculate on purchases from abroad"
+
+[2641]
+name = "Debiterad ingående moms"
+used_for = "Input VAT"
+
+[2645]
+name = "Beräknad ingående moms på förvärv från utlandet"
+used_for = "Input VAT on the same purchases"
+
+[2650]
+name = "Redovisningskonto för moms"
+used_for = "VAT settlement per quarter"
+
+[2710]
+name = "Personalskatt"
+used_for = "Tax withheld from salary"
+
+[2731]
+name = "Avräkning lagstadgade sociala avgifter"
+used_for = "Employer contributions owed"
+
+[2898]
+name = "Outtagen vinstutdelning"
+used_for = "Dividend declared, not yet paid"
+
+[3041]
+name = "Försäljn tjänst 25% sv"
+used_for = "Consulting sales"
+
+[3051]
+name = "Försäljn varor 25% sv"
+used_for = "Goods sales"
+
+[3596]
+name = "Påminnelseavgift"
+used_for = "Reminder fees (used once for a fee paid; a cost account fits better)"
+
+[3740]
+name = "Öres- och kronutjämning"
+used_for = "Rounding"
+
+[4515]
+name = "Inköp av varor från annat EU-land, 25 %"
+used_for = "Goods from the EU with reverse charge. VAT code 20 in Spiris"
+
+[4531]
+name = "Inköp av tjänster från ett land utanför EU, 25 % moms"
+used_for = "Services from outside the EU, such as OpenAI. VAT code 22 in Spiris"
+
+[4535]
+name = "Inköp av tjänster från annat EU-land, 25 %"
+used_for = "Services from the EU, such as Hetzner, LinkedIn and Anthropic. VAT code 21 in Spiris"
+
+[5400]
+name = "Förbrukningsinventarier och förbrukningsmaterial (gruppkont"
+used_for = "Computer equipment and office supplies"
+
+[5420]
+name = "Programvaror"
+used_for = "Software, cloud and AI subscriptions"
+
+[5480]
+name = "Arbetskläder och skyddsmaterial"
+used_for = "Screen glasses"
+
+[5600]
+name = "Kostnader för transportmedel (gruppkonto)"
+used_for = "Car care and tyres"
+
+[5612]
+name = "Försäkring och skatt för personbilar, mc, m.m."
+used_for = "Vehicle tax and car insurance"
+
+[5615]
+name = "Leasing av personbilar, mc, m.m."
+used_for = "Car lease: monthly fee and release of prepaid fee"
+
+[5900]
+name = "Reklam och PR (gruppkonto)"
+used_for = "Promotional gifts and advertising"
+
+[6200]
+name = "Tele, data och post (gruppkonto)"
+used_for = "Phone"
+
+[6300]
+name = "Företagsförsäkringar och övriga riskkostnader (gruppkonto)"
+used_for = "Business and computer insurance"
+
+[6500]
+name = "Övriga externa tjänster (gruppkonto)"
+used_for = "Computer troubleshooting"
+
+[6570]
+name = "Bankkostnader"
+used_for = "Bank fee"
+
+[6992]
+name = "Övriga externa kostnader, ej avdragsgilla"
+used_for = "Late filing fees from Skatteverket"
+
+[7210]
+name = "Löner till tjänstemän"
+used_for = "Salary"
+
+[7410]
+name = "Pensionsförsäkringspremier"
+used_for = "Occupational pension"
+
+[7510]
+name = "Arbetsgivaravgifter 31,42 %"
+used_for = "Employer contributions"
+
+[7533]
+name = "Särskild löneskatt för pensionskostnader"
+used_for = "Special payroll tax on pensions, cost"
+
+[7600]
+name = "Övriga personalkostnader (gruppkonto)"
+used_for = "Wellness allowance, staff gifts"
+
+[7632]
+name = "Personalrepresentation, ej avdragsgill"
+used_for = "Food and drink at staff parties"
+
+[7690]
+name = "Övriga personalkostnader"
+used_for = "Net salary deduction for the car (credit), and VAT on it (debit)"
+
+[8310]
+name = "Ränteintäkter från omsättningstillgångar"
+used_for = "Bank interest income"
+
+[8423]
+name = "Räntekostnader för skatter och avgifter"
+used_for = "Tax account interest, income and cost"
+
+[8910]
+name = "Skatt som belastar årets resultat"
+used_for = "Income tax for the year"
+
+[8999]
+name = "Årets resultat"
+used_for = "Result for the year, closing entry"
+

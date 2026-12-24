@@ -1,0 +1,33 @@
+{
+  "_comment": "Example. Mail senders whose PDF attachments are supplier invoices. 'match' is an exact address, or '*suffix' / 'prefix*' for a wildcard. 'mail': true means the mail itself is kept as a PDF when it looks like a receipt and has nothing attached. 'ignore': true means never. 'announces' is the supplier (as in the archive's file names) whose invoice the mail is about without containing it, and 'where' is where to get it; what is attached to such a mail is not fetched unless there is a 'supplier' too. 'supplier' is used in the staged filename; platforms that deliver for many suppliers are named after the platform and resolved later by the classifier.",
+  "senders": [
+    {
+      "match": "billing@hetzner.com",
+      "supplier": "hetzner"
+    },
+    {
+      "match": "faktura@dnb.se",
+      "supplier": "dnb"
+    },
+    {
+      "match": "invoice+statements*",
+      "supplier": "stripe"
+    },
+    {
+      "match": "*@microsoft.com",
+      "supplier": "microsoft",
+      "announces": "microsoft",
+      "where": "admin.microsoft.com > Billing > Bills & payments"
+    },
+    {
+      "match": "anna.andersson@example.com",
+      "supplier": "fwd",
+      "mail": true,
+      "note": "Our own private address, for receipts we forward"
+    },
+    {
+      "match": "newsletter@example.com",
+      "ignore": true
+    }
+  ]
+}

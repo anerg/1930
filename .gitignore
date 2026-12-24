@@ -1,0 +1,18 @@
+# Real files do not belong among the examples
+/examples/ingest/
+/examples/out/
+/examples/collector/
+
+# Private files do not belong here. This is only a safety net
+/ingest/
+/out/
+/*.toml
+!/location.toml
+/*.json
+/.claude/skills/*/state/
+/.claude/worktrees/
+
+.DS_Store
+__pycache__/
+.venv/
+.env

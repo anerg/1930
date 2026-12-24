@@ -1,0 +1,7 @@
+pdfplumber  # only for PDF bank statements and invoices
+
+# invoice-collector
+msal
+msal-extensions
+pypdf
+requests

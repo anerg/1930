@@ -1,0 +1,7 @@
+# Where your settings, rules, input and output are.
+#
+# ./examples has example settings to read and copy. It is part of the repo, so never put real files in it.
+# Before you use this for a company: copy it to a folder of your own, preferably one that is backed up,
+# and point to it here, for example "~/Documents/bookkeeping". A settings file that is missing there is
+# still read from ./examples.
+private = "./examples"

@@ -1,0 +1,32 @@
+# Example. Copy it to your private folder and change it.
+# Everything that is specific to the company and the computer.
+# How things are booked is in rules.toml, accounts.toml and bank.toml.
+
+[company]
+name = "Exempel AB"
+org_number = "556000-0000"
+short = "exempel"                # finds invoices made out to us, and is used in file names
+bankgiro = "000-0000"            # {bankgiro} in bank.toml and suppliers.json
+
+[bank]
+account = "0000 00 000 00"       # the account that is 1930. A statement for another account is refused
+
+[placeholders]
+# Fixed values for {placeholders} in rules.toml and bank.toml
+car = "ABC123"
+
+[paths]
+# Folders are relative to basedir
+basedir = "~/Documents/exempel"
+supplier_invoices = "lev-fakturor"   # <year>/<invoice date>_<supplier>_<invoice number>.pdf
+customer_invoices = "fakturor"       # <customer>/Faktura<number>.pdf; finished assignments under arkiv/
+vat_returns = "moms"                 # <year>/<short>-moms-<yy>q<n>-kvittens.pdf
+tax_decisions = "årsavslut"          # <year>/Slutskattebesked*.pdf from Skatteverket
+downloads = "~/Downloads"            # searched for invoices, whatever they are called; never changed
+
+[outlook]
+# The app registration in Microsoft Entra, see README.md. These are not passwords
+tenant_id = "00000000-0000-0000-0000-000000000000"
+client_id = "00000000-0000-0000-0000-000000000000"
+scopes = ["Mail.Read"]
+keychain = "invoice-collector"       # name of the sign-in in the macOS Keychain, one per company

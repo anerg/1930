@@ -1,0 +1,189 @@
+{
+  "_comment": [
+    "Example. Copy it to your private folder and add your own suppliers.",
+    "Rules for classifying a PDF by its text. First matching rule wins, top to bottom.",
+    "match:  list of regexes, where {bankgiro} is our own from settings.toml; ALL must be found in the PDF text (case-insensitive).",
+    "number: list of regexes tried in order on the text; group 1 (plus later groups) is the invoice number.",
+    "date:   list of {re, fmt}. fmt is 'ymd' (group 1 is YYYY-MM-DD), 'dmy' / 'mdy' (three numeric groups), 'swedish' (group 1 is 29 juli 2026) or a strptime format for group 1.",
+    "action: 'file' (default), 'ignore' (leave where it is, not ours to file), or 'not-invoice' (set aside).",
+    "suffix: optional text appended to the filename, e.g. '_receipt'.",
+    "Result filename: <invoice date>_<supplier>_<number><suffix>.pdf in lev-fakturor/<year>/."
+  ],
+  "rules": [
+    {
+      "supplier": "own",
+      "action": "ignore",
+      "_note": "Invoices we issued to customers; they live in fakturor/, not lev-fakturor/.",
+      "match": [
+        "Bankgiro\\s+{bankgiro}",
+        "Fakturanummer|Invoice number"
+      ]
+    },
+    {
+      "supplier": "anthropic",
+      "suffix": "_receipt",
+      "match": [
+        "Anthropic",
+        "^Receipt$",
+        "Receipt number"
+      ],
+      "number": [
+        "Invoice number\\s+(\\S+)[ -](\\S+)"
+      ],
+      "date": [
+        {
+          "re": "Date paid\\s+(\\w+ \\d{1,2}, \\d{4})",
+          "fmt": "%B %d, %Y"
+        }
+      ]
+    },
+    {
+      "supplier": "anthropic",
+      "match": [
+        "Anthropic",
+        "Invoice number"
+      ],
+      "number": [
+        "Invoice number\\s+(\\S+)[ -](\\S+)"
+      ],
+      "date": [
+        {
+          "re": "Date of issue\\s+(\\w+ \\d{1,2}, \\d{4})",
+          "fmt": "%B %d, %Y"
+        }
+      ]
+    },
+    {
+      "supplier": "dnb",
+      "match": [
+        "DNBportal|DNB Finans|@dnb\\.se",
+        "FAKTURA"
+      ],
+      "number": [
+        "Fakturanr vid betalning / OCR\\s+(\\d+)"
+      ],
+      "date": [
+        {
+          "re": "Datum:\\s*(\\d{4}-\\d{2}-\\d{2})",
+          "fmt": "ymd"
+        }
+      ]
+    },
+    {
+      "supplier": "hetzner",
+      "match": [
+        "Hetzner Online GmbH",
+        "Invoice no\\."
+      ],
+      "number": [
+        "Invoice no\\.:\\s*(\\d+)"
+      ],
+      "date": [
+        {
+          "re": "Invoice date:\\s*(\\d{2})/(\\d{2})/(\\d{4})",
+          "fmt": "dmy"
+        }
+      ]
+    },
+    {
+      "supplier": "visma-spiris",
+      "match": [
+        "Visma Spiris AB|Visma Spcs AB",
+        "Fakturanummer"
+      ],
+      "number": [
+        "^Betalningsvillkor\\n(\\d{6,10})$"
+      ],
+      "date": [
+        {
+          "re": "^\\d{3,4}-\\d{4}\\n(\\d{4}-\\d{2}-\\d{2})\\n\\d{4}-\\d{2}-\\d{2}$",
+          "fmt": "ymd"
+        }
+      ]
+    },
+    {
+      "supplier": "amazon",
+      "_note": "One order can give several invoices, from different sellers.",
+      "match": [
+        "amazon\\.se",
+        "^Fakturanr ",
+        "Totalsumma för faktura"
+      ],
+      "number": [
+        "^Fakturanr (\\S+)"
+      ],
+      "date": [
+        {
+          "re": "Fakturadatum(?:/Leveransdatum)? (\\d{1,2} [a-zåäö]+ \\d{4})",
+          "fmt": "swedish"
+        }
+      ]
+    },
+    {
+      "supplier": "microsoft",
+      "match": [
+        "Microsoft AB",
+        "Tax Invoice Number"
+      ],
+      "number": [
+        "^Billing Number (G\\d+)"
+      ],
+      "date": [
+        {
+          "re": "^Document Date (\\d{2})/(\\d{2})/(\\d{4})",
+          "fmt": "dmy"
+        }
+      ]
+    },
+    {
+      "supplier": "openai",
+      "suffix": "_receipt",
+      "match": [
+        "OpenAI OpCo",
+        "^Receipt$",
+        "Receipt number"
+      ],
+      "number": [
+        "Invoice number\\s+([A-Z0-9]+)[ -](\\d+)"
+      ],
+      "date": [
+        {
+          "re": "Date paid\\s+(\\w+ \\d{1,2}, \\d{4})",
+          "fmt": "%B %d, %Y"
+        }
+      ]
+    },
+    {
+      "supplier": "openai",
+      "match": [
+        "OpenAI OpCo",
+        "Invoice number"
+      ],
+      "number": [
+        "Invoice number\\s+([A-Z0-9]+)[ -](\\d+)"
+      ],
+      "date": [
+        {
+          "re": "Date of issue\\s+(\\w+ \\d{1,2}, \\d{4})",
+          "fmt": "%B %d, %Y"
+        }
+      ]
+    },
+    {
+      "supplier": "linkedin",
+      "match": [
+        "LinkedIn Ireland",
+        "Invoice Number"
+      ],
+      "number": [
+        "Invoice Number\\n(\\d+)"
+      ],
+      "date": [
+        {
+          "re": "Transaction date\\n(\\d{1,2})/(\\d{1,2})/(\\d{4})",
+          "fmt": "mdy"
+        }
+      ]
+    }
+  ]
+}
