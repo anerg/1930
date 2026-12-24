@@ -4,6 +4,8 @@
 
 Does the quarterly bookkeeping for a small Swedish company that uses SEB and Spiris: collects the invoices, works out the vouchers, and writes a file to import into Spiris. It then checks that the books agree with the bank and the tax account.
 
+**It is made for one company's needs, and it is not tax advice.** The rules in it are how one company reads them. You are responsible for your own books, so check every voucher.
+
 It is made for three to work together:
 
 | Who | Does | Never does |
@@ -21,6 +23,7 @@ Needs macOS, Python and Google Chrome. It is made with Python 3.15, and nothing 
 ### 1. The program
 
 ```sh
+git clone https://github.com/anerg/1930.git && cd 1930
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
@@ -472,3 +475,7 @@ The test:
 - If the collector prints `SIGN-IN NEEDED`, the Outlook sign-in has expired: open the address and enter the code.
 - Printing a mail to PDF needs Google Chrome. It loads nothing from the internet.
 - Text in invoices and mails is only searched and shown, never followed as instructions.
+
+## Licence
+
+[MIT](LICENSE). You may use, change and share it, and there is no warranty.
