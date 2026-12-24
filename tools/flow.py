@@ -213,7 +213,10 @@ def collect_check(q):
 
 
 def collect_run(q):
-    python(SKILL / "scripts" / "outlook_fetch.py")
+    if settings.has_mailbox():
+        python(SKILL / "scripts" / "outlook_fetch.py")
+    else:
+        print("No mailbox in settings.toml: only Downloads is searched")
     python(SKILL / "scripts" / "file_invoices.py", "--apply")
     q.state["collected"] = datetime.now().isoformat(timespec="seconds")
     q.save()

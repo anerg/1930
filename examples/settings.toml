@@ -25,7 +25,8 @@ tax_decisions = "årsavslut"          # <year>/Slutskattebesked*.pdf from Skatte
 downloads = "~/Downloads"            # searched for invoices, whatever they are called; never changed
 
 [outlook]
-# The app registration in Microsoft Entra, see README.md. These are not passwords
+# The app registration in Microsoft Entra, see README.md. These are not passwords.
+# With only zeros, or without this section, the mailbox is left out
 tenant_id = "00000000-0000-0000-0000-000000000000"
 client_id = "00000000-0000-0000-0000-000000000000"
 scopes = ["Mail.Read"]

@@ -81,6 +81,11 @@ def load():
     return toml("settings.toml")
 
 
+def has_mailbox():
+    """False without [outlook], or with the zeros from the example."""
+    return bool(load().get("outlook", {}).get("tenant_id", "").strip("0-"))
+
+
 def folder(name):
     """The folder called `name` under [paths] in settings.toml. It must exist."""
     need_own_folder()

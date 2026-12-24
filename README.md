@@ -49,7 +49,9 @@ Then tell git to leave your change alone, so that the path is not committed:
 git update-index --skip-worktree location.toml
 ```
 
-In this text, `private/` means that folder, wherever it is.
+In this text, `private/` means that folder, wherever it is, and so does `$P` in commands.
+
+If a later version of the repo changes `location.toml`, git will not touch yours. Undo with `git update-index --no-skip-worktree location.toml`.
 
 | In `private/` | What |
 |---|---|
@@ -110,7 +112,7 @@ The collector reads the mailbox through Microsoft Graph. It needs an app registr
 
 To take the access away again, delete the app registration, or revoke its consent in Entra.
 
-**Without Outlook** everything else still works: save the invoices in Downloads, and leave out the mailbox (see [Adapting it](#adapting-it-to-another-company-or-bank)).
+**Without Outlook** everything else still works. Leave the zeros in `[outlook]`, or remove the section, and save the invoices in Downloads instead.
 
 ### 4. Spiris
 
@@ -234,7 +236,7 @@ Whenever an input file changes, the steps that depend on it run again by themsel
 The skill `invoice-collector` gets invoices from two places and files them in the archive:
 
 - **Outlook.** Senders in `senders.json` are fetched: PDFs and photos. Other mails that look like a receipt are only listed, and a person decides. Read-only.
-- **Downloads.** Every PDF is read, so the file name does not matter. Suppliers with a rule in `suppliers.json` get the right name. Other invoices made out to the company are listed. Files are copied, never moved.
+- **Downloads.** Every PDF is read, so the file name does not matter. Suppliers with a rule in `suppliers.json` get the right name. Other invoices made out to the company are listed. Files are copied, never moved. Photos in Downloads are not read: mail them to yourself.
 
 Important:
 - The archive is `lev-fakturor/<year>/`, outside this repo, with names like `<invoice date>_<supplier>_<invoice number>.pdf`. **A file whose name does not start with a date is not seen.**
@@ -306,17 +308,17 @@ The other way around: invoices from the quarter that no transaction pays. Most a
 
 ### 9. Approve (`approve`, human)
 
-All vouchers are shown, with the balances 1930 and 1630 will have after the import. The step stops if
+All vouchers are shown, with the balances 1930 and 1630 will have after the import.
 
-- an account is not in the chart of accounts in Spiris
-- the balances will not agree with the bank and the tax account
+- If an account is not in the chart of accounts in Spiris, the step cannot go on until it is.
+- If the balances will not agree with the bank and the tax account, it says **STOP** and shows the difference. It is still possible to approve, so do not until the difference is explained.
 
 Read the whole list. **Balances that agree do not show that the right cost account or VAT was used.** Only a person sees that.
 
 ### 10. Import into Spiris (`import`, human)
 
 ```sh
-.venv/bin/python tools/show_si.py <private>/out/import-2026-Q4.si --ledger <private>/ingest/2026.se   # review as a table
+.venv/bin/python tools/show_si.py $P/out/import-2026-Q4.si --ledger $P/ingest/2026.se   # review as a table
 ```
 
 Import the file **once**, then export a new SIE file. Each voucher is looked up in the export. If you are not sure whether a file was imported, export and run again: what is booked is never suggested twice.
@@ -371,10 +373,10 @@ In an entry, `match` recognises the voucher text, and `debit`, `credit` and `opt
 **After changing rules**, compare them with what was actually booked:
 
 ```sh
-I=~/Documents/bookkeeping/ingest; L="--ledger $I/2025.se --ledger $I/2026.se"
-.venv/bin/python tools/match_bank.py "$I/<statement>" ${=L} --check
-.venv/bin/python tools/prepare.py $I/../out/candidates-<period>.json ${=L} --check
-.venv/bin/python tools/split.py $I/2025.se $I/2026.se
+P=~/Documents/bookkeeping; L="--ledger $P/ingest/2025.se --ledger $P/ingest/2026.se"
+.venv/bin/python tools/match_bank.py "$P/ingest/<statement>" ${=L} --check
+.venv/bin/python tools/prepare.py $P/out/candidates-<period>.json ${=L} --check
+.venv/bin/python tools/split.py $P/ingest/2025.se $P/ingest/2026.se
 .venv/bin/python tools/party.py --test
 ```
 
@@ -394,7 +396,7 @@ Let the agent do it. The code is small and the rules are data, so most of the wo
 | Kinds of cost, accounts, habits | `rules.toml`, `accounts.toml` | Data only |
 | Company | `settings.toml` | Data only |
 | Bank | `tools/bank.py` (also how it shows whose account it is), `RANGE` in `tools/flow.py` (dates in the file name), the texts in `bank.toml` | One small reader |
-| Mailbox that is not Microsoft 365 | `graph_auth.py` and `outlook_fetch.py` in the collector | Larger. Or leave it out and use Downloads |
+| Mailbox that is not Microsoft 365 | `graph_auth.py` and `outlook_fetch.py` in the collector | Larger. Or leave out `[outlook]` and use Downloads |
 | Accounting program | `[sie]` in `rules.toml`. SIE is a Swedish standard, but how imports are numbered differs | Small, but test it |
 | Invoice accounting instead of the cash method | Matching, steps 4, 8 and 12 | **Large: the whole flow assumes that costs are booked when paid** |
 | Another country | Tax account, VAT, SIE, staff parties | Better to start over with the ideas |
@@ -415,7 +417,7 @@ Account numbers follow BAS (1930 bank, 1630 tax account, 2611, 2641 and 2650 VAT
 
 Company and rules:
 
-> Read README.md. We are adapting this to another company. Its private folder is <folder>, with the SIE files in `ingest/`. Go through all vouchers and draft `rules.toml` and `accounts.toml` from how they are actually booked: one entry per kind of voucher, with match, accounts, split and VAT. Do not improve the habits. Where they look wrong or inconsistent, add `review` and list them for me. Fill in `settings.toml` too, and ask me for what you cannot find in the files. Write only in the private folder, never in the repo.
+> Read README.md. We are adapting this to another company. Its private folder is FOLDER, with the SIE files in `ingest/`. Go through all vouchers and draft `rules.toml` and `accounts.toml` from how they are actually booked: one entry per kind of voucher, with match, accounts, split and VAT. Do not improve the habits. Where they look wrong or inconsistent, add `review` and list them for me. Fill in `settings.toml` too, and ask me for what you cannot find in the files. Write only in the private folder, never in the repo.
 
 Bank:
 
@@ -423,11 +425,11 @@ Bank:
 
 Suppliers:
 
-> Run `file_invoices.py --source <folder>` and go through what it does not recognise. Add a rule to `suppliers.json` for each supplier, with the invoice number and the invoice date from the text. Test each rule on at least two invoices, and check that no other supplier's invoice matches it. Show me name, date and number for each file before anything is filed.
+> Run `file_invoices.py --source FOLDER` and go through what it does not recognise. Add a rule to `suppliers.json` for each supplier, with the invoice number and the invoice date from the text. Test each rule on at least two invoices, and check that no other supplier's invoice matches it. Show me name, date and number for each file before anything is filed.
 
 The same supplier with a new layout:
 
-> This invoice from <supplier> is not recognised any more. Compare its text with an older one, using `pdftext.py`. Change the rule so that both work, and run it on all the supplier's invoices in the archive to see that they still get the same names.
+> This invoice from SUPPLIER is not recognised any more. Compare its text with an older one, using `pdftext.py`. Change the rule so that both work, and run it on all the supplier's invoices in the archive to see that they still get the same names.
 
 The test:
 
@@ -458,6 +460,8 @@ The test:
 | `lev-fakturor/`, `fakturor/`, `moms/`, `årsavslut/` | Under `basedir`, outside this repo | **no** |
 
 **The private folder and the archive are not in this repo, so back them up some other way.**
+
+**Keep the repo free from private data.** Rules, names, amounts and real invoices belong in the private folder. What has been committed once stays in the history, also after it is deleted.
 
 ## Good to know
 
